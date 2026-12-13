@@ -1,0 +1,44 @@
+[
+  {
+    "Id": "8732bd5d-b527-4806-a95d-687b56042460",
+    "CustomerName": "Nguy\u1EC5n V\u0103n A",
+    "Items": [
+      {
+        "ProductName": "B\u00E0n ph\u00EDm c\u01A1",
+        "Quantity": 1,
+        "UnitPrice": 1200000
+      }
+    ],
+    "Status": "Completed",
+    "CreatedAt": "2026-12-13T06:14:13.7520044Z",
+    "UpdatedAt": "2026-12-13T06:14:17.312905Z"
+  },
+  {
+    "Id": "d70dacb0-2094-47a3-8fda-b0c5634c978d",
+    "CustomerName": "Tr\u1EA7n Th\u1ECB B",
+    "Items": [
+      {
+        "ProductName": "Chu\u1ED9t gaming fail",
+        "Quantity": 2,
+        "UnitPrice": 500000
+      }
+    ],
+    "Status": "Failed",
+    "CreatedAt": "2026-12-13T06:19:50.404485Z",
+    "UpdatedAt": "2026-12-13T06:19:53.5046051Z"
+  },
+  {
+    "Id": "cec3d670-025d-4bfd-9cfd-c0c0e9b19531",
+    "CustomerName": "Tr\u1EA7n Th\u1ECB B",
+    "Items": [
+      {
+        "ProductName": "Chu\u1ED9t gaming fail",
+        "Quantity": 2,
+        "UnitPrice": 500000
+      }
+    ],
+    "Status": "Failed",
+    "CreatedAt": "2026-12-13T06:23:31.0113369Z",
+    "UpdatedAt": "2026-12-13T06:24:37.0357273Z"
+  }
+]
