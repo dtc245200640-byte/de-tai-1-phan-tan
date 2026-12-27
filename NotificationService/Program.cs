@@ -8,6 +8,7 @@ builder.Services.AddHostedService<OrderEventConsumer>();
 
 var app = builder.Build();
 
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.MapHub<OrderHub>("/hubs/orders");
 

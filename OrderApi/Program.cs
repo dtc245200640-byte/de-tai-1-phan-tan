@@ -4,10 +4,29 @@ using OrderApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 builder.Services.AddSingleton<OrderStore>();
 builder.Services.AddSingleton<RabbitMqPublisher>();
 
 var app = builder.Build();
+
+app.UseCors();
+
+app.MapGet("/", () => Results.Ok(new
+{
+    service = "OrderApi",
+    status = "Running",
+    endpoints = new[] { "POST /orders", "GET /orders", "GET /orders/{id}" }
+}));
 
 app.MapPost("/orders", async (CreateOrderRequest request, OrderStore store, RabbitMqPublisher publisher) =>
 {
@@ -17,8 +36,8 @@ app.MapPost("/orders", async (CreateOrderRequest request, OrderStore store, Rabb
     if (request.Items is null || request.Items.Count == 0)
         return Results.BadRequest(new { message = "Đơn hàng phải có ít nhất 1 sản phẩm." });
 
-    if (request.Items.Any(i => string.IsNullOrWhiteSpace(i.ProductName) || i.Quantity <= 0))
-        return Results.BadRequest(new { message = "Tên sản phẩm hợp lệ và số lượng phải lớn hơn 0." });
+    if (request.Items.Any(i => string.IsNullOrWhiteSpace(i.ProductName) || i.Quantity <= 0 || i.UnitPrice < 0))
+        return Results.BadRequest(new { message = "Tên sản phẩm không được trống, số lượng phải > 0 và đơn giá >= 0." });
 
     var order = new Order
     {
@@ -50,7 +69,7 @@ app.MapGet("/orders", async (OrderStore store) =>
 app.MapGet("/orders/{id:guid}", async (Guid id, OrderStore store) =>
 {
     var order = await store.GetByIdAsync(id);
-    return order is null ? Results.NotFound() : Results.Ok(order);
+    return order is null ? Results.NotFound(new { message = "Không tìm thấy đơn hàng." }) : Results.Ok(order);
 });
 
 app.Run();
